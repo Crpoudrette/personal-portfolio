@@ -1,0 +1,24 @@
+name: Validate Portfolio
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Verify required files
+        shell: bash
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          test -f README.md
+
+      - name: Validation complete
+        run: echo "Portfolio structure validation passed."
