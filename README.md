@@ -26,3 +26,7 @@ Some of the projects I plan to build include:
 ## Status
 
 This project is currently in development as I learn Git and GitHub from the ground up.
+
+## Deployment
+
+This portfolio is automatically validated through GitHub Actions before changes are merged.
