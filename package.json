@@ -1,0 +1,24 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "description": "Welcome to my personal portfolio.",
+  "main": "index.js",
+  "scripts": {
+    "validate": "html-validate \"*.html\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Crpoudrette/personal-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Crpoudrette/personal-portfolio/issues"
+  },
+  "homepage": "https://github.com/Crpoudrette/personal-portfolio#readme",
+  "devDependencies": {
+    "html-validate": "^11.24.0"
+  }
+}

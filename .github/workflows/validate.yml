@@ -12,13 +12,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Verify required files
         shell: bash
         run: |
           test -f index.html
+          test -f about.html
+          test -f projects.html
           test -f css/styles.css
           test -f README.md
 
+      - name: Validate HTML files
+        run: npm run validate
+        
       - name: Validation complete
         run: echo "Portfolio structure validation passed."
