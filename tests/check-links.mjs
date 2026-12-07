@@ -1,3 +1,35 @@
+/**
+ * INTERNAL LINK VALIDATION
+ *
+ * PURPOSE:
+ * Checks the portfolio's HTML files for broken internal links.
+ * HTML validation verifies document structure but does not
+ * guarantee that referenced pages or files actually exist.
+ * This script catches those missing destinations before
+ * changes are merged into the main branch.
+ *
+ * HOW TO RUN:
+ * npm run check:links
+ *
+ * INPUT:
+ * HTML files located in the repository's root directory.
+ *
+ * OUTPUT:
+ * - Reports broken internal links in the terminal.
+ * - Returns exit code 0 when all checked links are valid.
+ * - Returns exit code 1 when broken links are detected.
+ *
+ * USED BY:
+ * GitHub Actions during pull request validation.
+ *
+ * LIMITATIONS:
+ * - Does not check external website availability.
+ * - Does not validate fragment identifiers (#section-name).
+ * - Does not inspect dynamically generated JavaScript links.
+ * - Uses a regular expression rather than a complete HTML parser.
+ * - Designed for the portfolio's current static HTML structure.
+ */
+
 import fs from "node:fs";
 import path from "node:path";
 

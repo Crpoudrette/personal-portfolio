@@ -1,3 +1,24 @@
+<!--
+    PROJECTS PAGE
+
+    PURPOSE:
+    Provides an overview of the personal technology projects
+    I'm developing to learn new skills and improve everyday
+    efficiency.
+
+    STRUCTURE:
+    - Shared site navigation
+    - Project introduction
+    - Project cards containing descriptions, status, and technologies
+
+    DEPENDENCIES:
+    - css/styles.css provides the shared website styling.
+    - The project-card CSS class controls the appearance of cards.
+
+    NOTES:
+    Each project currently uses static HTML content.
+    Future versions may link to dedicated project-detail pages.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +30,12 @@
 
 <body>
     <main>
+        <!--
+            SITE NAVIGATION
+
+            Provides consistent navigation between the portfolio pages.
+            Links use relative paths so they work locally and on GitHub Pages.
+        -->
         <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
@@ -21,7 +48,24 @@
             These projects combine technologies I want to learn with systems
             that are useful in my personal life.
         </p>
+        <!--
+            PROJECT CARD COLLECTION
 
+            Each article represents an individual portfolio project.
+
+            The "projects" class controls the responsive grid layout.
+            The "project-card" class applies consistent styling to
+            each project.
+
+            Individual cards contain:
+            - Project title
+            - Development status
+            - Short description
+            - Technologies or skills being explored
+
+            Adding another project requires creating another article
+            using the same class structure.
+        -->
         <section class="projects">
             <article class="project-card">
                 <h2>Receipt Intelligence</h2>
