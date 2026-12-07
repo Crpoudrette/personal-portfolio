@@ -1,24 +1,18 @@
-<!--
-    PROJECTS PAGE
+<!-- ==========================================================================
+     PROJECTS PAGE
 
-    PURPOSE:
-    Provides an overview of the personal technology projects
-    I'm developing to learn new skills and improve everyday
-    efficiency.
+     PURPOSE:
+     Showcases personal technology projects focused on learning
+     new skills and improving everyday efficiency.
 
-    STRUCTURE:
-    - Shared site navigation
-    - Project introduction
-    - Project cards containing descriptions, status, and technologies
+     DEPENDENCIES:
+     - css/styles.css provides shared website styling.
+     - Project cards use reusable CSS classes.
 
-    DEPENDENCIES:
-    - css/styles.css provides the shared website styling.
-    - The project-card CSS class controls the appearance of cards.
-
-    NOTES:
-    Each project currently uses static HTML content.
-    Future versions may link to dedicated project-detail pages.
--->
+     NOTES:
+     Projects currently use static HTML content.
+     Future versions may include dedicated project pages.
+     ========================================================================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,42 +24,45 @@
 
 <body>
     <main>
-        <!--
-            SITE NAVIGATION
+        <!-- ==========================================================================
+            1. SITE NAVIGATION
 
-            Provides consistent navigation between the portfolio pages.
-            Links use relative paths so they work locally and on GitHub Pages.
-        -->
+            Provides links between the portfolio's primary pages.
+            Relative paths support local and GitHub Pages hosting.
+            ========================================================================== -->
         <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
         </nav>
+        <!-- ==========================================================================
+            2. PROJECT INTRODUCTION
 
+            Explains the purpose of the portfolio projects and
+            how they support practical learning and personal use.
+            ========================================================================== -->
         <h1>Projects</h1>
 
         <p>
             These projects combine technologies I want to learn with systems
             that are useful in my personal life.
         </p>
-        <!--
-            PROJECT CARD COLLECTION
+        <!-- ==========================================================================
+            3. PROJECT CARD COLLECTION
 
             Each article represents an individual portfolio project.
 
-            The "projects" class controls the responsive grid layout.
-            The "project-card" class applies consistent styling to
-            each project.
+            The projects class creates the responsive grid layout.
+            The project-card class provides consistent card styling.
 
-            Individual cards contain:
+            Each card contains:
             - Project title
             - Development status
-            - Short description
+            - Description
             - Technologies or skills being explored
 
-            Adding another project requires creating another article
-            using the same class structure.
-        -->
+            New projects should follow the same article structure.
+            ========================================================================== -->
         <section class="projects">
             <article class="project-card">
                 <h2>Receipt Intelligence</h2>
