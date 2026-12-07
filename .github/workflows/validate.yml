@@ -1,25 +1,67 @@
+# PORTFOLIO VALIDATION WORKFLOW
+#
+# PURPOSE:
+# Automatically checks the portfolio's structure, HTML, and
+# internal links before changes are merged into main.
+#
+# This helps prevent broken website changes from reaching
+# the production site hosted through GitHub Pages.
+#
+# TRIGGER:
+# Runs when a pull request targets the main branch.
+#
+# OUTPUT:
+# - Success: All validation checks pass.
+# - Failure: One or more checks fail, preventing merging
+#   when the repository's branch protection requires this job.
+
 name: Validate Portfolio
 
+# Run this workflow whenever a pull request targets main.
 on:
   pull_request:
     branches:
       - main
 
+# Define the jobs GitHub Actions will execute.
 jobs:
+
+  # Keep this job named "validate" because the branch ruleset
+  # uses its status as a required check before merging.
   validate:
+
+    # Execute the workflow on a temporary Ubuntu Linux runner.
     runs-on: ubuntu-latest
 
     steps:
+
+      # Download the repository's files onto the runner.
+      # Without checkout, the runner cannot inspect our project.
       - name: Check out repository
         uses: actions/checkout@v5
+
+      # Install Node.js so the runner can execute npm commands
+      # and our JavaScript-based validation tools.
+      #
+      # Node.js 24 is explicitly selected so CI does not depend
+      # on whichever Node version happens to be preinstalled.
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '24'
 
+      # Install the dependencies defined in package-lock.json.
+      #
+      # npm ci performs a clean, reproducible installation.
+      # This recreates node_modules without storing those
+      # downloaded packages in Git.
       - name: Install dependencies
         run: npm ci
 
+      # Verify that essential website files exist.
+      #
+      # The Bash test command returns a failure if a required
+      # file is missing, causing the workflow to stop.
       - name: Verify required files
         shell: bash
         run: |
@@ -29,8 +71,27 @@ jobs:
           test -f css/styles.css
           test -f README.md
 
-      - name: Validate HTML files
+      # Validate the HTML files for structural problems.
+      #
+      # This catches issues such as invalid element nesting
+      # and improperly encoded characters.
+      #
+      # The command is defined in package.json.
+      - name: Validate HTML
         run: npm run validate
-        
+
+      # Verify that internal links point to existing files.
+      #
+      # HTML validation alone cannot detect a link pointing
+      # to a nonexistent page.
+      #
+      # This executes tests/check-links.mjs through npm.
+      # Broken links cause the script to return a failure.
+      - name: Check internal links
+        run: npm run check:links
+
+      # This step only runs if all previous steps succeed.
+      # It provides an easily recognizable success message
+      # in the GitHub Actions execution logs.
       - name: Validation complete
-        run: echo "Portfolio structure validation passed."
+        run: echo "Portfolio validation passed."
