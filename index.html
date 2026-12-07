@@ -1,3 +1,25 @@
+<!--
+    PERSONAL PORTFOLIO HOMEPAGE
+
+    PURPOSE:
+    Introduces the portfolio owner and highlights personal
+    technology projects involving automation, AI, web
+    development, and homelab infrastructure.
+
+    STRUCTURE:
+    - Site navigation
+    - Personal introduction
+    - About summary
+    - Current learning interests
+    - Project previews
+
+    DEPENDENCIES:
+    - css/styles.css provides shared website styling.
+
+    NOTES:
+    This is a static HTML page hosted through GitHub Pages.
+    JavaScript is not currently required for page rendering.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +31,13 @@
 
 <body>
 <main>
+    <!--
+    SITE NAVIGATION
+
+    Links to the main portfolio pages.
+    Relative paths keep navigation working both locally
+    and when deployed through GitHub Pages.
+-->
     <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -21,6 +50,14 @@
         Welcome to my personal portfolio.
     </p>
 
+    <!--
+    ABOUT SUMMARY
+
+    Provides a short introduction to my technical background
+    and explains why I'm building personal projects.
+
+    More detailed information is available on about.html.
+-->
     <h2>About Me</h2>
 
     <p>
@@ -43,8 +80,20 @@
     </p>
 
     <h2>Projects</h2>
+ 
+<!--
+    PROJECT PREVIEWS
 
-<section class="projects">
+    Displays summaries of the personal projects featured
+    in this portfolio.
+
+    Each project uses the project-card CSS class so all
+    cards share consistent styling.
+
+    The projects.html page contains the dedicated project
+    listing.
+-->
+    <section class="projects">
     <article class="project-card">
         <h3>Receipt Intelligence</h3>
         <p class="project-status">Active Development</p>
