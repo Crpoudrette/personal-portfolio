@@ -4,7 +4,8 @@
   "description": "Welcome to my personal portfolio.",
   "main": "index.js",
   "scripts": {
-    "validate": "html-validate \"*.html\""
+    "validate": "html-validate \"*.html\"",
+    "check:links": "node tests/check-links.mjs"
   },
   "repository": {
     "type": "git",
