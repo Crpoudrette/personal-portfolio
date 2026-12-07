@@ -1,25 +1,17 @@
-<!--
-    PERSONAL PORTFOLIO HOMEPAGE
+<!-- ==========================================================================
+     PERSONAL PORTFOLIO HOMEPAGE
 
-    PURPOSE:
-    Introduces the portfolio owner and highlights personal
-    technology projects involving automation, AI, web
-    development, and homelab infrastructure.
+     PURPOSE:
+     Introduces the portfolio owner and highlights personal
+     technology projects involving automation, AI, web development,
+     and homelab infrastructure.
 
-    STRUCTURE:
-    - Site navigation
-    - Personal introduction
-    - About summary
-    - Current learning interests
-    - Project previews
+     DEPENDENCIES:
+     - css/styles.css provides shared website styling.
 
-    DEPENDENCIES:
-    - css/styles.css provides shared website styling.
-
-    NOTES:
-    This is a static HTML page hosted through GitHub Pages.
-    JavaScript is not currently required for page rendering.
--->
+     NOTES:
+     Static HTML page hosted through GitHub Pages.
+     ========================================================================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,32 +23,38 @@
 
 <body>
 <main>
-    <!--
-        SITE NAVIGATION
+    <!-- ==========================================================================
+        1. SITE NAVIGATION
 
-        Links to the main portfolio pages.
-        Relative paths keep navigation working both locally
-        and when deployed through GitHub Pages.
-    -->
+        Provides links to the portfolio's main pages.
+        Relative paths allow navigation to work locally and
+        when deployed through GitHub Pages.
+        ========================================================================== -->
     <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="projects.html">Projects</a>
     </nav>
+    <!-- ==========================================================================
+        2. PERSONAL INTRODUCTION
+
+        Introduces the portfolio owner and summarizes the main
+        technical areas explored throughout the website.
+        ========================================================================== -->
     <h1>Christopher Poudrette</h1>
     <p>Infrastructure | Automation | AI | Homelab</p>
 
     <p>
         Welcome to my personal portfolio.
     </p>
-    <!--
-        ABOUT SUMMARY
+    <!-- ==========================================================================
+        3. ABOUT SUMMARY
 
-        Provides a short introduction to my technical background
+        Provides a brief introduction to my technical background
         and explains why I'm building personal projects.
 
-        More detailed information is available on about.html.
-    -->
+        Additional information is available on about.html.
+        ========================================================================== -->
     <h2>About Me</h2>
 
     <p>
@@ -70,27 +68,30 @@
         learn new technologies while also making parts of my everyday life
         more efficient.
     </p>
+    <!-- ==========================================================================
+        4. CURRENT LEARNING AND DEVELOPMENT
 
+        Explains how personal projects are being used to develop
+        skills in software development, automation, and AI.
+        ========================================================================== -->
     <h2>What I'm Building</h2>
 
     <p>
         I'm using personal projects to learn more about development,
         automation, artificial intelligence, and agentic systems.
     </p>
+    <!-- ==========================================================================
+        5. PROJECT PREVIEWS
 
+        Highlights personal technology projects currently being
+        developed or planned.
+
+        Each project uses the shared project-card CSS class for
+        consistent appearance and layout.
+
+        The projects.html page contains the full project listing.
+        ========================================================================== -->
     <h2>Projects</h2>
-    <!--
-        PROJECT PREVIEWS
-
-        Displays summaries of the personal projects featured
-        in this portfolio.
-
-        Each project uses the project-card CSS class so all
-        cards share consistent styling.
-
-        The projects.html page contains the dedicated project
-        listing.
-    -->
     <section class="projects">
     <article class="project-card">
         <h3>Receipt Intelligence</h3>
