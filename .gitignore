@@ -1,1 +1,2 @@
+# Ignore npm-installed dependencies; npm ci recreates them.
 node_modules/

@@ -1,29 +1,39 @@
+# ==========================================================================
 # PORTFOLIO VALIDATION WORKFLOW
 #
 # PURPOSE:
-# Automatically checks the portfolio's structure, HTML, and
-# internal links before changes are merged into main.
+# Automatically validates the portfolio before changes
+# are merged into the main branch.
 #
-# This helps prevent broken website changes from reaching
-# the production site hosted through GitHub Pages.
+# Checks required files, HTML structure, and internal links.
 #
 # TRIGGER:
-# Runs when a pull request targets the main branch.
+# Pull requests targeting main.
 #
 # OUTPUT:
-# - Success: All validation checks pass.
-# - Failure: One or more checks fail, preventing merging
-#   when the repository's branch protection requires this job.
+# Success or failure status used by GitHub branch protection.
+# ==========================================================================
 
 name: Validate Portfolio
 
-# Run this workflow whenever a pull request targets main.
+# ==========================================================================
+# 1. WORKFLOW TRIGGER
+#
+# Runs validation whenever a pull request targets main.
+# ==========================================================================
 on:
   pull_request:
     branches:
       - main
 
-# Define the jobs GitHub Actions will execute.
+# ==========================================================================
+# 2. VALIDATION JOB
+#
+# Defines the validation job executed on an Ubuntu runner.
+#
+# The job name "validate" must remain consistent because
+# the branch ruleset requires this status check.
+# ==========================================================================
 jobs:
 
   # Keep this job named "validate" because the branch ruleset
@@ -35,33 +45,44 @@ jobs:
 
     steps:
 
-      # Download the repository's files onto the runner.
-      # Without checkout, the runner cannot inspect our project.
+      # ======================================================================
+      # 3. CHECK OUT REPOSITORY
+      #
+      # Downloads repository files onto the temporary runner
+      # so validation commands can inspect them.
+      # ======================================================================
       - name: Check out repository
         uses: actions/checkout@v5
 
-      # Install Node.js so the runner can execute npm commands
-      # and our JavaScript-based validation tools.
+      # ======================================================================
+      # 4. SET UP NODE.JS
       #
-      # Node.js 24 is explicitly selected so CI does not depend
-      # on whichever Node version happens to be preinstalled.
+      # Installs Node.js 24 to provide a consistent environment
+      # for npm and JavaScript validation tools.
+      # ======================================================================
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '24'
 
-      # Install the dependencies defined in package-lock.json.
+      # ======================================================================
+      # 5. INSTALL DEPENDENCIES
       #
-      # npm ci performs a clean, reproducible installation.
-      # This recreates node_modules without storing those
-      # downloaded packages in Git.
+      # npm ci restores packages using package-lock.json.
+      #
+      # This recreates node_modules without storing downloaded
+      # dependencies in Git.
+      # ======================================================================
       - name: Install dependencies
         run: npm ci
 
-      # Verify that essential website files exist.
+      # ======================================================================
+      # 6. VERIFY REQUIRED FILES
       #
-      # The Bash test command returns a failure if a required
-      # file is missing, causing the workflow to stop.
+      # Confirms essential website files exist.
+      #
+      # Missing files cause the job to fail.
+      # ======================================================================
       - name: Verify required files
         shell: bash
         run: |
@@ -71,27 +92,30 @@ jobs:
           test -f css/styles.css
           test -f README.md
 
-      # Validate the HTML files for structural problems.
+      # ======================================================================
+      # 7. VALIDATE HTML
       #
-      # This catches issues such as invalid element nesting
-      # and improperly encoded characters.
-      #
-      # The command is defined in package.json.
+      # Runs html-validate to detect invalid HTML structure,
+      # nesting errors, and improperly encoded characters.
+      # ======================================================================
       - name: Validate HTML
         run: npm run validate
 
-      # Verify that internal links point to existing files.
+      # ======================================================================
+      # 8. CHECK INTERNAL LINKS
       #
-      # HTML validation alone cannot detect a link pointing
-      # to a nonexistent page.
+      # Executes the custom JavaScript link checker.
       #
-      # This executes tests/check-links.mjs through npm.
-      # Broken links cause the script to return a failure.
+      # Broken local links cause validation to fail.
+      # ======================================================================
       - name: Check internal links
         run: npm run check:links
 
-      # This step only runs if all previous steps succeed.
-      # It provides an easily recognizable success message
-      # in the GitHub Actions execution logs.
+      # ======================================================================
+      # 9. VALIDATION COMPLETE
+      #
+      # Displays a success message after all previous
+      # validation steps have completed successfully.
+      # ======================================================================
       - name: Validation complete
         run: echo "Portfolio validation passed."

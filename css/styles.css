@@ -1,3 +1,26 @@
+/* ==========================================================================
+   PERSONAL PORTFOLIO STYLES
+
+   PURPOSE:
+   Provides consistent styling across the Home, About,
+   and Projects pages.
+
+   Controls typography, colors, spacing, navigation,
+   responsive layouts, and project card appearance.
+
+   USED BY:
+   - index.html
+   - about.html
+   - projects.html
+   ========================================================================== */
+/* ==========================================================================
+   1. GLOBAL PAGE STYLING
+
+   Establishes default typography, colors, and spacing.
+   These styles apply throughout the website unless
+   overridden by more specific CSS rules.
+   ========================================================================== */
+
 body {
     margin: 0;
     padding: 40px 20px;
@@ -7,11 +30,27 @@ body {
     line-height: 1.6;
 }
 
+/* ==========================================================================
+   2. MAIN CONTENT LAYOUT
+
+   Limits content width to improve readability on large screens.
+
+   Automatic horizontal margins center the content when
+   the browser is wider than the maximum content width.
+   ========================================================================== */
 main {
     max-width: 900px;
     margin: 0 auto;
 }
 
+/* ==========================================================================
+   3. TYPOGRAPHY
+
+   Establishes visual hierarchy through heading colors
+   and spacing.
+
+   Paragraph width and list spacing improve readability.
+   ========================================================================== */
 h1 {
     color: #102a43;
     margin-bottom: 5px;
@@ -29,6 +68,21 @@ p {
 li {
     margin-bottom: 8px;
 }
+
+/* ==========================================================================
+   4. RESPONSIVE PROJECT GRID
+
+   Uses CSS Grid to arrange project cards into columns.
+
+   auto-fit:
+   Fits as many columns as available space allows.
+
+   minmax(280px, 1fr):
+   Sets a minimum column width of 280 pixels while allowing
+   columns to expand and share available space.
+
+   Cards move onto additional rows as the viewport narrows.
+   ========================================================================== */
 .projects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -36,6 +90,15 @@ li {
     margin-top: 20px;
 }
 
+/* ==========================================================================
+   5. PROJECT CARD APPEARANCE
+
+   Provides consistent backgrounds, borders, spacing,
+   and rounded corners for portfolio project cards.
+
+   Shared styling allows new projects to use the same
+   design without duplicating CSS rules.
+   ========================================================================== */
 .project-card {
     background-color: #ffffff;
     padding: 24px;
@@ -48,6 +111,15 @@ li {
     color: #102a43;
 }
 
+/* ==========================================================================
+   6. PROJECT METADATA
+
+   Differentiates project status and technology information
+   from the primary project description.
+
+   Status text is emphasized for visibility.
+   Technology labels use smaller, muted text.
+   ========================================================================== */
 .project-status {
     font-weight: bold;
     color: #486581;
@@ -58,6 +130,15 @@ li {
     font-size: 0.9rem;
 }
 
+/* ==========================================================================
+   7. SITE NAVIGATION
+
+   Uses Flexbox to arrange navigation links horizontally.
+
+   Hover styles provide pointer feedback.
+   Focus-visible styles help keyboard users identify
+   the currently focused navigation link.
+   ========================================================================== */
 nav {
     display: flex;
     gap: 24px;
