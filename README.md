@@ -59,6 +59,9 @@ personal-portfolio/
 |-- css/
 |   `-- styles.css
 |
+|-- projects/
+|   `-- receipt-intelligence.html
+|
 |-- tests/
 |   `-- check-links.mjs
 |
@@ -109,6 +112,12 @@ reproducible installations.
 
 Defines the automated validation workflow executed
 by GitHub Actions.
+
+**projects/receipt-intelligence.html**
+
+Documents the Receipt Intelligence personal finance project,
+including its purpose, technologies, architecture, development
+progress, challenges, and planned improvements.
 
 ## 5. Prerequisites
 
