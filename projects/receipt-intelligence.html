@@ -1,0 +1,252 @@
+<!-- ==========================================================================
+     RECEIPT INTELLIGENCE PROJECT PAGE
+
+     PURPOSE:
+     Documents the development of a personal finance application
+     that uses AI to extract, organize, and analyze receipt data.
+
+     DEPENDENCIES:
+     - ../css/styles.css provides shared website styling.
+
+     NOTES:
+     This page documents an ongoing project. Planned features
+     should not be presented as completed functionality.
+     ========================================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Receipt Intelligence | Christopher Poudrette</title>
+
+    <!-- Load the shared stylesheet from the parent directory. -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <main>
+
+        <!-- ==================================================================
+             1. SITE NAVIGATION
+
+             Relative paths use ../ because this HTML file is located
+             one folder below the repository root.
+             ================================================================== -->
+
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html">Projects</a>
+        </nav>
+
+        <!-- ==================================================================
+             2. PROJECT INTRODUCTION
+
+             Identifies the project, its development status,
+             and the problem it is intended to solve.
+             ================================================================== -->
+
+        <header>
+            <h1>Receipt Intelligence</h1>
+
+            <p class="project-status">Active Development</p>
+
+            <p>
+                An AI-assisted personal finance system designed to
+                transform receipts into structured spending data.
+            </p>
+        </header>
+
+        <!-- ==================================================================
+             3. PROBLEM STATEMENT
+
+             Explains the practical reason for building the project.
+             ================================================================== -->
+
+        <section>
+            <h2>The Problem</h2>
+
+            <p>
+                Understanding household spending can be difficult when
+                purchases are spread across multiple stores, accounts,
+                and categories.
+            </p>
+
+            <p>
+                Traditional bank statements show transaction totals,
+                but often lack the individual purchase details needed
+                to understand exactly where money is going.
+            </p>
+        </section>
+
+        <!-- ==================================================================
+             4. PROPOSED SOLUTION
+
+             Describes the intended application capabilities.
+             ================================================================== -->
+
+        <section>
+            <h2>The Solution</h2>
+
+            <p>
+                Receipt Intelligence aims to automate the collection
+                and analysis of receipt information.
+            </p>
+
+            <p>
+                The system is being designed to extract merchant,
+                transaction, and individual item information from
+                receipt images.
+            </p>
+
+            <p>
+                Structured records will support categorization,
+                spending analysis, and financial reporting.
+            </p>
+        </section>
+
+        <!-- ==================================================================
+             5. TECHNOLOGY STACK
+
+             Identifies the technologies being used or evaluated.
+             ================================================================== -->
+
+        <section>
+            <h2>Technologies</h2>
+
+            <ul>
+                <li>Microsoft Power Apps</li>
+                <li>Microsoft Power Automate</li>
+                <li>SharePoint Lists</li>
+                <li>SharePoint Document Libraries</li>
+                <li>Azure AI Foundry</li>
+                <li>AI-based document and image processing</li>
+                <li>Power BI (planned)</li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             6. PROCESSING WORKFLOW
+
+             Documents the proposed receipt-processing stages.
+             This is a design overview, not a claim that every
+             stage has been implemented.
+             ================================================================== -->
+
+        <section>
+            <h2>How It Works</h2>
+
+            <ol>
+                <li>Upload a receipt image.</li>
+                <li>Extract transaction information using AI.</li>
+                <li>Identify individual purchased items.</li>
+                <li>Normalize and categorize extracted information.</li>
+                <li>Validate the extracted data.</li>
+                <li>Store approved records in SharePoint.</li>
+                <li>Analyze spending patterns and trends.</li>
+            </ol>
+        </section>
+
+        <!-- ==================================================================
+             7. CURRENT DEVELOPMENT
+
+             Separates existing work from future functionality.
+             ================================================================== -->
+
+        <section>
+            <h2>Current Progress</h2>
+
+            <p>
+                Initial development has included creating SharePoint
+                components, experimenting with Power Apps, and testing
+                AI-assisted receipt extraction through Power Automate
+                and Azure services.
+            </p>
+
+            <p>
+                Current work focuses on establishing a reliable
+                extraction and data-processing workflow.
+            </p>
+        </section>
+
+        <!-- ==================================================================
+             8. TECHNICAL CHALLENGES
+
+             Records engineering problems encountered during development.
+             ================================================================== -->
+
+        <section>
+            <h2>Challenges</h2>
+
+            <ul>
+                <li>
+                    Handling receipt images and transferring image
+                    data between services.
+                </li>
+
+                <li>
+                    Evaluating Power Automate connector requirements
+                    and licensing limitations.
+                </li>
+
+                <li>
+                    Converting unstructured AI output into reliable
+                    structured records.
+                </li>
+
+                <li>
+                    Designing a maintainable approach to categorizing
+                    individual purchases.
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             9. LEARNING OBJECTIVES
+
+             Highlights the technical skills developed through
+             the project.
+             ================================================================== -->
+
+        <section>
+            <h2>What I'm Learning</h2>
+
+            <ul>
+                <li>Power Platform application development</li>
+                <li>Workflow automation</li>
+                <li>AI-assisted document processing</li>
+                <li>Structured data design</li>
+                <li>API and connector integration</li>
+                <li>AI output validation</li>
+                <li>Application troubleshooting</li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             10. FUTURE MILESTONES
+
+             Documents planned improvements without presenting
+             them as completed functionality.
+             ================================================================== -->
+
+        <section>
+            <h2>Next Milestones</h2>
+
+            <ul>
+                <li>Stabilize receipt image processing.</li>
+                <li>Improve line-item extraction.</li>
+                <li>Implement validation and review workflows.</li>
+                <li>Improve purchase categorization.</li>
+                <li>Add duplicate receipt detection.</li>
+                <li>Develop spending dashboards.</li>
+                <li>Measure extraction accuracy and processing cost.</li>
+            </ul>
+        </section>
+
+    </main>
+</body>
+</html>
