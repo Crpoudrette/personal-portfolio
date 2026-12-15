@@ -330,6 +330,19 @@ When a Pull Request is merged into main:
 Changes made locally or pushed only to feature branches
 do not automatically update the production website.
 
+### Custom Domain and HTTPS
+
+The portfolio is hosted through GitHub Pages and uses
+[poudrette.net](https://poudrette.net) as its primary domain.
+
+- **Domain registrar and DNS provider:** GoDaddy
+- **Hosting:** GitHub Pages
+- **DNS:** GitHub Pages A records and a www CNAME
+- **HTTPS:** Enforced using a GitHub-managed TLS certificate
+- **Deployment source:** The main branch
+
+Changes merged into main trigger the GitHub Pages deployment process.
+
 ## 12. Planned Projects
 
 ### Receipt Intelligence
