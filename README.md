@@ -61,8 +61,8 @@ The design system centralizes:
 - Border styling - Card appearance
 - Interactive states
 
-The site also includes respon*ive layouts and reduced-motion
-sup*ort to improve usability across de*ices.
+The site also includes responsive layouts and reduced-motion
+support to improve usability across decices.
 
 ## 4. Repository Structure
 
