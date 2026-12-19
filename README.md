@@ -32,6 +32,7 @@ The website currently includes:
 - Automated internal link checking
 - GitHub Actions continuous integration
 - GitHub Pages hosting
+- Responsive layouts optimized for mobile, tablet, and desktop screens
 
 ## 3. Technologies
 
@@ -406,7 +407,6 @@ Potential capabilities include:
 Potential portfolio enhancements include:
 
 - Dedicated project-detail pages
-- Improved mobile responsiveness
 - Automated CSS validation
 - Accessibility testing
 - Additional JavaScript functionality
