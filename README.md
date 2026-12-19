@@ -48,6 +48,22 @@ The website currently includes:
 | GitHub Actions | Automated validation |
 | GitHub Pages | Static website hosting |
 
+### Visual Design
+
+The portfolio uses a lightweight CSS design system built
+with custom properties.
+
+The design system centralizes:
+
+- Brand colors
+- Background and text colors
+- Spacing
+- Border styling - Card appearance
+- Interactive states
+
+The site also includes respon*ive layouts and reduced-motion
+sup*ort to improve usability across de*ices.
+
 ## 4. Repository Structure
 
 ```text
