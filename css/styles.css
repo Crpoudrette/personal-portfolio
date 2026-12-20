@@ -138,32 +138,29 @@ h3 {
 /* ==========================================================================
    5. RESPONSIVE PROJECT GRID
 
-   Uses CSS Grid to arrange project cards into columns.
+   PURPOSE:
+   Displays project cards in two columns on desktop screens.
 
-   auto-fit:
-   Fits as many columns as available space allows.
+   Cards automatically switch to one column when the
+   available width cannot comfortably fit two cards.
 
-   minmax(280px, 1fr):
-   Sets a minimum column width of 280 pixels while allowing
-   columns to expand and share available space.
-
-   Cards move onto additional rows as the viewport narrows.
+   The grid is centered and limited to 860px to prevent
+   excessively wide cards on large monitors.
    ========================================================================== */
-/*
- * Allow project cards to shrink below 280px when the
- * available container width is especially narrow.
- *
- * min(100%, 280px) prevents the minimum column width
- * from exceeding the container itself.
-*/
-   .projects {
+
+.projects {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100, 280px), 1fr)
-    );
+
+    /* Use two equally sized columns on desktop. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Limit overall width and center the grid. */
+    width: 100%;
+    max-width: 860px;
+    margin: 20px auto 0;
+
+    /* Maintain consistent spacing between cards. */
     gap: 20px;
-    margin-top: 20px;
 }
 
 /* ==========================================================================
@@ -175,7 +172,7 @@ h3 {
 .project-card {
     background-color: var(--color-surface);
 
-    padding: var(--space-large);
+    padding: var(--space-medium);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -189,6 +186,53 @@ h3 {
 .project-card:hover {
     box-shadow: 0 8px 24px rgba(22, 50, 79, 0.12);
     transform: translateY(-2px);
+}
+/* ==========================================================================
+   6.1 PROJECT CARD TYPOGRAPHY AND SPACING
+
+   PURPOSE:
+   Ensures project cards have consistent typography and spacing
+   across the homepage and Projects page.
+
+   Both h2 and h3 headings receive identical visual styling
+   while retaining their semantic HTML heading levels.
+   ========================================================================== */
+
+/* Use the same font size and weight for all project titles. */
+.project-card h2,
+.project-card h3 {
+    margin: 0 0 8px;
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Standardize the font size and spacing of card descriptions. */
+.project-card p {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Keep status badges compact and visually consistent. */
+.project-card .project-status {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Display technology labels as smaller supporting text. */
+.project-card .project-tech {
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Remove excess spacing below the final card element. */
+.project-card > :last-child {
+    margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -299,12 +343,14 @@ nav a:focus-visible {
         margin-top: 32px;
     }
 
+    /*
+    * Switch to one column on tablets and smaller screens.
+    *
+    * This prevents cards from becoming too narrow.
+    */
     .projects {
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
-    }
-
-    .project-card {
-        padding: 20px;
     }
 
 }
@@ -341,10 +387,6 @@ nav a:focus-visible {
     .projects {
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
-    }
-
-    .project-card {
-        padding: 16px;
     }
 
 }
