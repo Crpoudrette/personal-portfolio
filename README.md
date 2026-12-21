@@ -76,6 +76,10 @@ personal-portfolio/
 |-- css/
 |   `-- styles.css
 |
+|-- images/
+|   `-- projects/
+|       `-- receipt-architecture.png
+|
 |-- projects/
 |   `-- receipt-intelligence.html
 |
