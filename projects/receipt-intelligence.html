@@ -62,7 +62,45 @@
         </header>
 
         <!-- ==================================================================
-             3. PROBLEM STATEMENT
+            3. PROJECT OVERVIEW
+
+            Provides a quick summary of the project's current status,
+            purpose, and primary technologies.
+            ================================================================== -->
+
+        <section class="project-overview" aria-label="Project overview">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                Receipt Intelligence is a personal finance project focused
+                on reducing manual receipt entry and improving visibility
+                into household spending.
+            </p>
+
+            <div class="project-facts">
+
+                <div class="project-fact">
+                    <strong>Status</strong>
+                    <span>Active Development</span>
+                </div>
+
+                <div class="project-fact">
+                    <strong>Project Type</strong>
+                    <span>Personal Finance Automation</span>
+                </div>
+
+                <div class="project-fact">
+                    <strong>Primary Technologies</strong>
+                    <span>Power Platform, SharePoint, Azure AI</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================================
+             4. PROBLEM STATEMENT
 
              Explains the practical reason for building the project.
              ================================================================== -->
@@ -84,7 +122,7 @@
         </section>
 
         <!-- ==================================================================
-             4. PROPOSED SOLUTION
+             5. PROPOSED SOLUTION
 
              Describes the intended application capabilities.
              ================================================================== -->
@@ -110,7 +148,7 @@
         </section>
 
         <!-- ==================================================================
-             5. TECHNOLOGY STACK
+             6. TECHNOLOGY STACK
 
              Identifies the technologies being used or evaluated.
              ================================================================== -->
@@ -130,7 +168,7 @@
         </section>
 
         <!-- ==================================================================
-             6. PROCESSING WORKFLOW
+             7. PROCESSING WORKFLOW
 
              Documents the proposed receipt-processing stages.
              This is a design overview, not a claim that every
@@ -150,9 +188,44 @@
                 <li>Analyze spending patterns and trends.</li>
             </ol>
         </section>
+        <!-- ==================================================================
+            8. SYSTEM ARCHITECTURE
+
+            Presents the proposed receipt-processing workflow visually.
+
+            The diagram represents the intended design rather than
+            claiming every component is fully implemented.
+            ================================================================== -->
+
+        <section>
+
+            <h2>System Architecture</h2>
+
+            <p>
+                The proposed architecture separates receipt collection,
+                AI extraction, validation, storage, and reporting into
+                distinct processing stages.
+            </p>
+
+            <figure class="project-figure">
+
+                <img
+                    src="../images/projects/receipt-architecture.png"
+                    alt="Proposed receipt processing architecture showing upload, AI extraction, validation, SharePoint storage, and reporting stages."
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Proposed Receipt Intelligence processing architecture.
+                    Components are being developed and validated incrementally.
+                </figcaption>
+
+            </figure>
+
+        </section>
 
         <!-- ==================================================================
-             7. CURRENT DEVELOPMENT
+             9. CURRENT DEVELOPMENT
 
              Separates existing work from future functionality.
              ================================================================== -->
@@ -174,7 +247,74 @@
         </section>
 
         <!-- ==================================================================
-             8. TECHNICAL CHALLENGES
+             13. DEVELOPMENT MILESTONES
+
+             Tracks major stages of the project.
+
+             Milestone statuses should reflect actual progress
+             rather than planned functionality.
+            ================================================================== -->
+
+        <section>
+
+            <h2>Development Milestones</h2>
+
+            <article class="project-milestone">
+
+                <h3>Initial Data Structure</h3>
+
+                <p class="project-status">Initial Work Completed</p>
+
+                <p>
+                    Established the initial SharePoint components
+                    for storing receipt and purchase information.
+                </p>
+
+            </article>
+
+            <article class="project-milestone">
+
+                <h3>Receipt Upload and Processing</h3>
+
+                <p class="project-status">In Progress</p>
+
+                <p>
+                    Developing a reliable workflow for submitting
+                    receipt images and passing them to AI services.
+                </p>
+
+            </article>
+
+            <article class="project-milestone">
+
+                <h3>Structured AI Extraction</h3>
+
+                <p class="project-status">In Progress</p>
+
+                <p>
+                    Testing extraction of merchant, transaction,
+                    and individual purchase information.
+                </p>
+
+            </article>
+
+            <article class="project-milestone">
+
+                <h3>Financial Analytics</h3>
+
+                <p class="project-status">Planned</p>
+
+                <p>
+                    Develop reporting and dashboards after the
+                    extraction and validation workflows are stable.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- ==================================================================
+             10. TECHNICAL CHALLENGES
 
              Records engineering problems encountered during development.
              ================================================================== -->
@@ -206,7 +346,7 @@
         </section>
 
         <!-- ==================================================================
-             9. LEARNING OBJECTIVES
+             11. LEARNING OBJECTIVES
 
              Highlights the technical skills developed through
              the project.
@@ -227,7 +367,7 @@
         </section>
 
         <!-- ==================================================================
-             10. FUTURE MILESTONES
+             12. FUTURE MILESTONES
 
              Documents planned improvements without presenting
              them as completed functionality.
@@ -249,4 +389,5 @@
 
     </main>
 </body>
+
 </html>
