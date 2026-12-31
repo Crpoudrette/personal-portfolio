@@ -243,11 +243,12 @@ h3 {
 
    Status text is emphasized for visibility.
    Technology labels use smaller, muted text.
+   12-30-26 Updated color variable to improve contrast and accessibility.
    ========================================================================== */
 .project-status {
     display: inline-block;
 
-    color: var(--color-accent);
+    color: #075D66;
     background-color: #e5f4f5;
 
     padding: 4px 10px;
