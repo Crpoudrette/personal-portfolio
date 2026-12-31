@@ -606,3 +606,125 @@ nav a:focus-visible {
 .professional-overview p {
     margin-bottom: 16px;
 }
+/* ==========================================================================
+   14. PROFESSIONAL EXPERIENCE
+
+   PURPOSE:
+   Presents career history in a consistent, readable format.
+   Groups progressive roles under the same employer while
+   preserving the existing portfolio design system.
+   ========================================================================== */
+
+/* Separate the page introduction from employment history. */
+.experience-header {
+    margin-bottom: 40px;
+}
+
+/* Style individual employment records. */
+.experience-entry {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Maintain consistent employer heading spacing. */
+.experience-entry h3 {
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+/* Support nested job titles within grouped employers. */
+.experience-entry h4 {
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+/* Emphasize the position held. */
+.experience-role {
+    font-weight: 700;
+    color: var(--color-primary-light);
+    margin: 0;
+}
+
+/* Keep employment dates visible without competing with titles. */
+.experience-date {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* Provide consistent spacing for responsibility lists. */
+.experience-entry ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.experience-entry li {
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   EMPLOYER GROUPING
+
+   PURPOSE:
+   Gives each employer equal visual emphasis while
+   displaying individual positions as cards underneath.
+   ========================================================================== */
+
+.experience-employer {
+    margin: 32px 0 40px;
+}
+
+/* Keep employer headings consistent. */
+.experience-employer > h3 {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+}
+
+/* Display the overall employment period. */
+.experience-employer-date {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+/* Align all position cards directly under employer headings. */
+.experience-employer .experience-entry {
+    margin-left: 0;
+}
+
+/* ==========================================================================
+   15. CAREER TRANSITION
+
+   PURPOSE:
+   Visually distinguishes the personal career narrative from
+   the chronological employment history.
+   ========================================================================== */
+
+.career-transition {
+    margin: 40px 0;
+    padding: 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.career-transition h2 {
+    margin-top: 0;
+}
+
+.career-transition p {
+    margin-bottom: 16px;
+}
+
+.career-transition p:last-child {
+    margin-bottom: 0;
+}
