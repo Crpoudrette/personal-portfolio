@@ -75,7 +75,15 @@
 *::after {
     box-sizing: border-box;
 }
-
+/*
+ * Reserve consistent space for the vertical scrollbar.
+ *
+ * Prevents the centered page layout from shifting horizontally
+ * when navigating between pages of different lengths.
+ */
+html {
+    scrollbar-gutter: stable;
+}
 body {
     margin: 0;
     padding: 40px 20px;
